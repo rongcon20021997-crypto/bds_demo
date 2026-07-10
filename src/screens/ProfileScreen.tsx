@@ -1,9 +1,19 @@
-import { ChevronRight, Settings, Bell, HelpCircle, LogOut, Award, FileText, AlertTriangle, PlayCircle, Clock, Shield, Moon, Globe } from 'lucide-react';
+import { ChevronRight, Settings, Bell, HelpCircle, LogOut, Award, FileText, AlertTriangle, PlayCircle, Clock, Shield } from 'lucide-react';
 import { Screen } from '../types';
 import { currentUser, mockProposals, mockCourses, mockViolations } from '../data/mockData';
 
 interface Props {
   onNavigate: (screen: Screen) => void;
+}
+
+interface MenuItem {
+  icon: any;
+  label: string;
+  color: string;
+  bg: string;
+  action?: () => void;
+  toggle?: boolean;
+  value?: string;
 }
 
 export default function ProfileScreen({ onNavigate }: Props) {
@@ -17,13 +27,11 @@ export default function ProfileScreen({ onNavigate }: Props) {
     { label: 'Vi phạm', value: myViolations, Icon: AlertTriangle, color: 'text-amber-600', bg: 'bg-amber-50' },
   ];
 
-  const menuItems = [
+  const menuItems: MenuItem[] = [
     { icon: Bell, label: 'Thông báo', color: 'text-red-600', bg: 'bg-red-50', action: () => onNavigate('notifications') },
     { icon: Award, label: 'Thành tựu & huy hiệu', color: 'text-amber-600', bg: 'bg-amber-50' },
     { icon: Clock, label: 'Lịch sử hoạt động', color: 'text-blue-600', bg: 'bg-blue-50' },
     { icon: Shield, label: 'Bảo mật & quyền riêng tư', color: 'text-teal-600', bg: 'bg-teal-50' },
-    { icon: Moon, label: 'Giao diện tối', color: 'text-purple-600', bg: 'bg-purple-50', toggle: true },
-    { icon: Globe, label: 'Ngôn ngữ', color: 'text-gray-600', bg: 'bg-gray-100', value: 'Tiếng Việt' },
     { icon: HelpCircle, label: 'Trợ giúp & hỗ trợ', color: 'text-gray-600', bg: 'bg-gray-100' },
     { icon: Settings, label: 'Cài đặt', color: 'text-gray-600', bg: 'bg-gray-100' },
   ];

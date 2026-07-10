@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Clock, Shirt, Monitor, Shield, FileText, ChevronRight, Search, BookOpen } from 'lucide-react';
-import { Rule } from '../types';
 import { mockRules } from '../data/mockData';
 
-const iconMap: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+const iconMap: Record<string, any> = {
   Clock,
   Shirt,
   Monitor,

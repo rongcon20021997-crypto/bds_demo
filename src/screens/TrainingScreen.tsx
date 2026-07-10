@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PlayCircle, Clock, CheckCircle2, Lock, Award, TrendingUp } from 'lucide-react';
+import { PlayCircle, Clock, CheckCircle2, Award, TrendingUp } from 'lucide-react';
 import { Screen, TrainingCourse } from '../types';
 import { mockCourses } from '../data/mockData';
 
